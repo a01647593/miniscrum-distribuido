@@ -11,7 +11,11 @@ services:
     depends_on:
       - php-api
       - python-ml
+    networks:
+      - default
+      - dokploy-network
 
+  
   php-api:
     build: ./php-api
     container_name: miniscrum_php_api
@@ -40,3 +44,8 @@ services:
 
 volumes:
   mysql_data:
+
+networks:
+  default:
+  dokploy-network:
+    external: true
